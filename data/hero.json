@@ -1,0 +1,25 @@
+{
+  "badge": "Available for internships & projects",
+  "greeting": ["Hey,", "I'm"],
+  "nameWords": ["Mohammed", "Fawaz", "Mulla."],
+  "roles": ["IT Student", "Full stack Developer", "Solutions Architect", "Tech Enthusiast", "Database Engineer"],
+  "description": "Third-year IT student, national hackathon winner, and full-stack developer with internship experience in web, fintech, and game development. I build with Python, JavaScript, MERN, Django, Flask, PostgreSQL, Oracle Cloud, AWS, and AI — shipping real products that scale.",
+  "stats": [
+    { "key": "cgpa", "label": "CGPA", "value": 8.19, "decimals": 2, "suffix": "" },
+    { "key": "projects", "label": "Projects Built", "value": 25, "decimals": 0, "suffix": "+" },
+    { "key": "certs", "label": "Certifications", "value": 9, "decimals": 0, "suffix": "+" }
+  ],
+  "buttons": {
+    "primary": "View My Work",
+    "resume": "Resume",
+    "contact": "Get in Touch"
+  },
+  "resume": { "file": "Resume.pdf", "downloadName": "Mohammed_Fawaz_Mulla_Resume.pdf" },
+  "photo": {
+    "src": "images/profile-photo.webp",
+    "alt": "Mohammed Fawaz Mulla - IT Student"
+  },
+  "orbitInner": ["Python", "React", "AWS", "Node.js"],
+  "orbitOuter": ["SQL", "Django", "AI"],
+  "marquee": ["Python", "JavaScript", "React", "Node.js", "Django", "Flask", "PostgreSQL", "Oracle APEX", "AWS", "Oracle Cloud", "AI / ML"]
+}

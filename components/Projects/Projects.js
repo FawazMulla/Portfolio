@@ -1,84 +1,14 @@
 import { useState, useEffect, useCallback } from 'react';
+import data from '../../data/projects.json';
 
-const categoryLabel = (cat) => {
-  const map = { 'ai-ml': 'AI / ML', 'full-stack': 'Full-Stack', 'frontend': 'Frontend', 'backend': 'Backend' };
-  return map[cat] || cat;
-};
+const categoryLabel = (cat) => data.categoryLabels[cat] || cat;
 
 const Projects = () => {
   const [filter, setFilter] = useState('all');
   const [modal, setModal] = useState(null);
 
-  const projects = [
-    {
-      title: "Nyaya Sahayak",
-      subtitle: "AI Legal Intelligence System",
-      category: "ai-ml",
-      description: "ML-based legal platform with case outcome prediction, RAG-powered chatbot on Indian High Court cases, and semantic legal search via NLP embeddings.",
-      longDescription: "Nyaya Sahayak is a comprehensive AI-powered legal intelligence system built to democratize access to legal knowledge in India. The system uses InLegalBERT — a domain-specific BERT model fine-tuned on Indian legal text — combined with SVM and Logistic Regression classifiers to predict case outcomes. A RAG-based chatbot allows users to ask natural language questions and receive context-aware answers grounded in real Indian High Court judgments. Semantic search using NLP embeddings enables retrieval of similar past cases, helping lawyers and citizens find relevant precedents instantly.",
-      technologies: ["InLegalBERT", "SVM", "Logistic Regression", "RAG", "NLP", "Python"],
-      period: "Jan – Apr 2026",
-      links: { github: "https://github.com/FawazMulla/nyayashayak", live: null },
-      featured: true,
-      highlight: "AI / Legal Tech"
-    },
-    {
-      title: "Ascend APEX",
-      subtitle: "Platform for Excellence — Hackathon Winner",
-      category: "full-stack",
-      description: "1st place at Xcelarate 2025 (national hackathon). Student platform with AI-driven career readiness reports, faculty-validated Skill Passports, and a WellBeing Check.",
-      longDescription: "Ascend APEX won 1st place at Xcelarate 2025, a national-level hackathon. It is a student-centric platform that bridges the gap between academics and career readiness. Faculty-validated Skill Passports give students credible proof of their abilities. An AI-driven market analysis engine generates personalized Readiness Reports that identify skill gaps and recommend courses or projects. The Ascend WellBeing Check monitors student emotional trends and triggers adaptive UI changes and advisor notifications to provide timely support.",
-      technologies: ["Oracle APEX", "AI", "SQL", "JavaScript"],
-      period: "Jun – Sep 2025",
-      links: { github: null, live: null },
-      featured: true,
-      winner: true,
-      highlight: "National Winner"
-    },
-    {
-      title: "Sunrise Power",
-      subtitle: "Full-Stack Business Web App",
-      category: "full-stack",
-      description: "Production-grade Django web app built for a real client as a freelance project. Deployed live on Render with dynamic content and contact management.",
-      longDescription: "Sunrise Power is a production-grade full-stack web application built as a freelance/outhouse project for a real client. Developed using Django with a clean, responsive frontend, the app serves as the company's digital presence. It includes dynamic content management, contact forms, and is deployed live on Render for public access.",
-      technologies: ["Django", "Python", "HTML", "CSS", "JavaScript"],
-      period: "Dec 2025 – Jan 2026",
-      links: { github: "https://github.com/FawazMulla/SunrisePower", live: "https://sunrisepower.onrender.com/" },
-      featured: true,
-      highlight: "Outhouse project"
-    },
-    {
-      title: "FortAscension",
-      subtitle: "Legacy Code Revival Lab",
-      category: "ai-ml",
-      description: "Transforms legacy Fortran models into modern Python with drift analysis and AI insights. Real-time code execution via WebSocket with a React frontend.",
-      longDescription: "FortAscension is a full-stack web application that modernizes legacy Fortran numerical models by converting them into clean Python implementations. It performs drift analysis to highlight behavioral differences between the original and converted code, and uses AI to generate insights and recommendations. The app features real-time code execution powered by WebSocket, a React frontend with Halloween-themed UI, and personalized resurrection certificates for completed migrations.",
-      technologies: ["React", "Node.js", "Express", "WebSocket", "Python", "AI"],
-      period: "Dec 2025",
-      links: { github: "https://github.com/FawazMulla/FortAscension", live: null },
-      featured: false,
-      highlight: "AI + Real-time"
-    },
-    {
-      title: "Data Structure Visualizer",
-      subtitle: "Interactive DSA Learning Tool",
-      category: "frontend",
-      description: "Step-by-step visual animations for stacks, queues, linked lists, trees, graphs, and sorting algorithms. Built to build intuition for how DSA works.",
-      longDescription: "The Data Structure Visualizer is an educational tool that brings data structures and algorithms to life through interactive, step-by-step animations. Built with Python, it supports visualization of stacks, queues, linked lists, trees, graphs, and sorting algorithms. Designed to help students and developers build intuition for how data structures behave under different operations.",
-      technologies: ["Python", "Visualization", "Algorithms"],
-      period: "Apr 2025",
-      links: { github: "https://github.com/FawazMulla/Data-Structure-visualizer", live: null },
-      featured: false,
-      highlight: "EdTech"
-    }
-  ];
-
-  const categories = [
-    { id: 'all', label: 'All Projects' },
-    { id: 'full-stack', label: 'Full-Stack' },
-    { id: 'ai-ml', label: 'AI / ML' },
-    { id: 'frontend', label: 'Frontend' },
-  ];
+  const projects = data.items;
+  const categories = data.filters;
 
   const filteredProjects = filter === 'all'
     ? projects
@@ -106,10 +36,8 @@ const Projects = () => {
     <section id="projects" className="projects section-padding">
       <div className="container">
         <div className="section-header">
-          <h2 className="section-title">Things I&apos;ve built</h2>
-          <p className="section-subtitle">
-            AI/ML, full-stack web and developer tools.
-          </p>
+          <h2 className="section-title">{data.title}</h2>
+          <p className="section-subtitle">{data.subtitle}</p>
         </div>
 
         <div className="projects-filter">
@@ -137,7 +65,7 @@ const Projects = () => {
               {project.winner && (
                 <div className="winner-ribbon">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12v3h3v3c0 2.2-1.8 4-4 4h-.3A6 6 0 0 1 13 15.9V18h3v2H8v-2h3v-2.1A6 6 0 0 1 7.3 12H7c-2.2 0-4-1.8-4-4V5h3V2zm-1 5v1c0 1.1.9 2 2 2V7H5zm14 0h-2v3c1.1 0 2-.9 2-2V7z"/></svg>
-                  1st Place · Xcelarate 2025
+                  {data.winnerRibbon}
                 </div>
               )}
               <div className="project-card-top">
@@ -196,7 +124,7 @@ const Projects = () => {
             </button>
 
             <div className="modal-header">
-              {modal.winner && <div className="winner-ribbon modal-ribbon">1st Place · Xcelarate 2025 · National Level</div>}
+              {modal.winner && <div className="winner-ribbon modal-ribbon">{data.winnerRibbonModal}</div>}
               <div className="modal-header-top">
                 <span className="project-category-tag">{categoryLabel(modal.category)}</span>
                 <span className="project-highlight-tag">{modal.highlight}</span>

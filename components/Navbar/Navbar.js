@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTheme } from '../../contexts/ThemeContext';
+import site from '../../data/site.json';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -8,7 +9,7 @@ const Navbar = () => {
   const { theme, toggleTheme, mounted } = useTheme();
 
   useEffect(() => {
-    const ids = ['home', 'about', 'achievements', 'experience', 'skills', 'projects', 'contact'];
+    const ids = site.navbar.items.map((i) => i.href.slice(1));
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
       let cur = 'home';
@@ -24,16 +25,7 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = [
-    { href: '#home', label: 'Home' },
-    { href: '#about', label: 'About' },
-    { href: '#achievements', label: 'Achievements' },
-    { href: '#education', label: 'Education' },
-    { href: '#experience', label: 'Experience' },
-    { href: '#skills', label: 'Skills' },
-    { href: '#projects', label: 'Projects' },
-    { href: '#contact', label: 'Contact' }
-  ];
+  const navItems = site.navbar.items;
 
   const scrollToSection = (href) => {
     if (typeof window !== 'undefined') {
@@ -56,7 +48,7 @@ const Navbar = () => {
       <div className="container">
         <div className="navbar-content">
           <div className="navbar-brand">
-            <span className="brand-text">Mohammed Fawaz Mulla</span>
+            <span className="brand-text">{site.name}</span>
           </div>
 
           <div id="site-menu" data-mobile-menu data-open={isMobileMenuOpen ? 'true' : 'false'} className={`navbar-menu ${isMobileMenuOpen ? 'active' : ''}`}>
@@ -130,7 +122,7 @@ const Navbar = () => {
                 }
               }}
             >
-              Get in Touch
+              {site.navbar.ctaLabel}
             </a>
           </div>
           <button

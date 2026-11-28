@@ -1,0 +1,38 @@
+{
+  "title": "Say hello.",
+  "subtitle": "Got a project or an idea? I'd love to hear from you.",
+  "infoTitle": "Get in Touch",
+  "infoText": "Always open to meaningful conversations around technology, collaboration, and career opportunities.",
+  "email": "fawazmulla5@gmail.com",
+  "methods": [
+    { "icon": "email", "title": "Email", "value": "fawazmulla5@gmail.com", "link": "mailto:fawazmulla5@gmail.com" },
+    { "icon": "phone", "title": "Linkedin", "value": "Mohammed Fawaz Mulla", "link": "https://www.linkedin.com/in/mohammed-fawaz-mulla-134b1928a/" },
+    { "icon": "pin", "title": "Location", "value": "Mumbai, Maharashtra", "link": "https://www.google.com/maps?ll=18.96871,72.830823&z=16&t=m&hl=en&gl=IN&mapclient=embed&cid=6733443441370304119" },
+    { "icon": "clock", "title": "Response Time", "value": "Usually within a day", "link": "#contact" }
+  ],
+  "availability": {
+    "label": "Open to collaborations",
+    "text": "Always interested in learning, opportunities and project collaborations."
+  },
+  "form": {
+    "nameLabel": "Full Name *", "namePlaceholder": "Your Name",
+    "emailLabel": "Email Address *", "emailPlaceholder": "Youremail@company.com",
+    "companyLabel": "Company", "companyPlaceholder": "Your Company",
+    "subjectLabel": "Message Type *", "subjectPlaceholder": "Select message type",
+    "subjectOptions": [
+      { "value": "collaboration", "label": "Project Collaboration" },
+      { "value": "Recruitment", "label": "Recruitment" },
+      { "value": "study-group", "label": "Study Group" },
+      { "value": "tech-discussion", "label": "Tech Discussion" },
+      { "value": "networking", "label": "Networking" },
+      { "value": "other", "label": "Other" }
+    ],
+    "messageLabel": "Your Message *",
+    "messagePlaceholder": "Tell me what you'd like to discuss or collaborate on...",
+    "submit": "Send Message",
+    "sending": "Sending...",
+    "success": "Thanks for reaching out! I'll get back to you soon.",
+    "notConfigured": "Email service is not configured yet. Please contact me directly at fawazmulla5@gmail.com",
+    "error": "Error sending message. Please try again or contact me directly at fawazmulla5@gmail.com"
+  }
+}

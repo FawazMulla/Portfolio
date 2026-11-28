@@ -1,0 +1,240 @@
+{
+  "title": "What I work with",
+  "subtitle": "Languages, tools and certifications picked up through coursework, projects and practice.",
+  "tabs": {
+    "technical": "Technical Skills",
+    "certifications": "Certifications",
+    "academic": "Academic Focus"
+  },
+  "technical": [
+    {
+      "category": "Programming Languages",
+      "skills": [
+        {
+          "name": "Python",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+        },
+        {
+          "name": "JavaScript",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+        },
+        {
+          "name": "C/C++",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg"
+        },
+        {
+          "name": "C#",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg"
+        },
+        {
+          "name": "PHP",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg"
+        },
+        {
+          "name": "HTML5",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+        },
+        {
+          "name": "CSS3",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+        }
+      ]
+    },
+    {
+      "category": "Frontend & Backend Frameworks",
+      "skills": [
+        {
+          "name": "React",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+        },
+        {
+          "name": "Next.js",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg"
+        },
+        {
+          "name": "Node.js",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
+        },
+        {
+          "name": "Express.js",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg"
+        },
+        {
+          "name": "Django",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg"
+        },
+        {
+          "name": "Flask",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg"
+        },
+        {
+          "name": "Unity",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg"
+        }
+      ]
+    },
+    {
+      "category": "Databases & Platforms",
+      "skills": [
+        {
+          "name": "PostgreSQL",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
+        },
+        {
+          "name": "Oracle DB 23ai",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg"
+        },
+        {
+          "name": "DynamoDB",
+          "logo": "images/logos/aws.svg"
+        },
+        {
+          "name": "MySQL",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
+        },
+        {
+          "name": "Oracle APEX",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg"
+        },
+        {
+          "name": "Git",
+          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
+        }
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "AWS Academy Graduate – Cloud Foundations",
+      "issuer": "AWS Academy",
+      "year": "2025",
+      "level": "Certification",
+      "logo": "images/logos/aws.svg",
+      "logoFallback": "AWS",
+      "logoColor": "#FF9900",
+      "link": "https://drive.google.com/file/d/12gWsIXygwQovKj6_IR_pfWWC1zXD94Nk/view?usp=drive_link"
+    },
+    {
+      "name": "Microservices and CI/CD Pipeline Builder",
+      "issuer": "AWS Academy",
+      "year": "2025",
+      "level": "Certification",
+      "logo": "images/logos/aws.svg",
+      "logoFallback": "AWS",
+      "logoColor": "#FF9900",
+      "link": "https://drive.google.com/file/d/1AswqUgv74Rx42H00j6Y03ctOXkDpO0iM/view?usp=drive_link"
+    },
+    {
+      "name": "Cloud Web Application Builder",
+      "issuer": "AWS Academy",
+      "year": "2025",
+      "level": "Certification",
+      "logo": "images/logos/aws.svg",
+      "logoFallback": "AWS",
+      "logoColor": "#FF9900",
+      "link": "https://drive.google.com/file/d/169CasGVMelkMb0AUb0YcdRi3J9UOQ8wl/view?usp=drive_link"
+    },
+    {
+      "name": "OCI 2025 Certified AI Foundations Associate",
+      "issuer": "Oracle",
+      "year": "2025",
+      "level": "Associate",
+      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg",
+      "logoFallback": "O",
+      "logoColor": "#f80000",
+      "link": "https://drive.google.com/file/d/1Bm-TNM2Ip5rJV92CZB5iHnUviEQQLyST/view?usp=drive_link"
+    },
+    {
+      "name": "Generative AI Professional",
+      "issuer": "Oracle",
+      "year": "2025",
+      "level": "Professional",
+      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg",
+      "logoFallback": "O",
+      "logoColor": "#f80000",
+      "link": "https://drive.google.com/file/d/1AZsF95dmnyfHo67rEh6twycfHLc99nIq/view?usp=drive_link"
+    },
+    {
+      "name": "Oracle AI Vector Search Certified Professional",
+      "issuer": "Oracle",
+      "year": "2025",
+      "level": "Professional",
+      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg",
+      "logoFallback": "O",
+      "logoColor": "#f80000",
+      "link": "https://drive.google.com/file/d/1dln6KoTXe16s3S-ejtT4f6t3d8cPE9sh/view?usp=drive_link"
+    },
+    {
+      "name": "OCI 2025 Certified Foundations Associate",
+      "issuer": "Oracle",
+      "year": "2025",
+      "level": "Associate",
+      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg",
+      "logoFallback": "O",
+      "logoColor": "#f80000",
+      "link": "https://drive.google.com/file/d/1bRqwMzdx68dIAatC94eHm1HFZrRrKvHN/view?usp=drive_link"
+    },
+    {
+      "name": "Oracle APEX Cloud Developer Certified Professional",
+      "issuer": "Oracle",
+      "year": "2025",
+      "level": "Professional",
+      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg",
+      "logoFallback": "O",
+      "logoColor": "#f80000",
+      "link": "https://drive.google.com/file/d/1ke4Ud9D0LObD6j_THRyz-qLVfTqaZ4Kr/view?usp=drive_link"
+    },
+    {
+      "name": "The Fullstack Developer Path",
+      "issuer": "Scrimba",
+      "year": "2025",
+      "level": "Course",
+      "logo": "https://d3njjcbhbojbot.cloudfront.net/api/utilities/v1/imageproxy/http://coursera-university-assets.s3.amazonaws.com/40/d548ef33b3401f942edc9c24840b52/social.png?auto=format%2Ccompress&dpr=1&w=180&h=180",
+      "logoFallback": "S",
+      "logoColor": "#f89820",
+      "link": "https://drive.google.com/file/d/1S1ZIT7MN8JOrEOPin0eEy7-jk3ysxFgX/view?usp=drive_link"
+    },
+    {
+      "name": "Red Hat Academy (RHA 124)",
+      "issuer": "Red Hat",
+      "year": "2025",
+      "level": "Course",
+      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redhat/redhat-original.svg",
+      "logoFallback": "RH",
+      "logoColor": "#EE0000",
+      "link": "https://drive.google.com/file/d/1-Owz6HTCbqVtMcAD7AFcQ-Ro96kED05-/view?usp=drive_link"
+    }
+  ],
+  "academic": [
+    {
+      "name": "Data Structures & Algorithms",
+      "description": "Advanced coursework completed",
+      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+    },
+    {
+      "name": "Database Design",
+      "description": "Relational and NoSQL databases",
+      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
+    },
+    {
+      "name": "Software Engineering",
+      "description": "SDLC, Agile methodologies",
+      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
+    },
+    {
+      "name": "Network Fundamentals",
+      "description": "TCP/IP, OSI model, protocols",
+      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg"
+    },
+    {
+      "name": "Object-Oriented Programming",
+      "description": "Design patterns, SOLID principles",
+      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
+    },
+    {
+      "name": "System Analysis & Design",
+      "description": "Requirements analysis, UML",
+      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
+    }
+  ]
+}

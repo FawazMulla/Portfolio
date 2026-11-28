@@ -1,0 +1,27 @@
+{
+  "title": "Hey, I'm Fawaz.",
+  "subtitle": "IT student, builder, always learning.",
+  "paragraphs": [
+    "I'm a third-year Information Technology student at **M.H. Saboo Siddik College of Engineering, Mumbai University** with a CGPA of 8.19/10.",
+    "I build end-to-end full-stack systems — from databases and APIs to production deployments — with experience across web, fintech, game development, and AI/ML domains.",
+    "I leverage low-code platforms like Oracle APEX, automation tools like Power Automate, and cloud services (AWS, Oracle Cloud) to ship fast without sacrificing quality.",
+    "Winner of Xcelarate 2025, a national-level hackathon, and holder of 9+ certifications across AWS and Oracle Cloud. Driven to build innovative, user-focused solutions that scale."
+  ],
+  "highlights": [
+    { "icon": "check", "title": "Quick Learner", "text": "Rapidly adapting to new technologies and programming concepts" },
+    { "icon": "bolt", "title": "Creative Thinker", "text": "Approaching challenges with innovative solutions and fresh perspectives" },
+    { "icon": "team", "title": "Team Player", "text": "Working effectively with teams to build, ship, and improve products" }
+  ],
+  "metrics": [
+    { "metric": "8.19", "label": "CGPA", "description": "Bachelor of Engineering, Information Technology" },
+    { "metric": "2", "label": "Internships", "description": "Techiolaza Innovations & Bitkraft Technology" },
+    { "metric": "9+", "label": "Certifications", "description": "AWS, Oracle Cloud, and more" },
+    { "metric": "1st", "label": "Hackathon Win", "description": "Xcelarate 2025 – National Level" }
+  ],
+  "cta": {
+    "title": "Let's Learn Together",
+    "text": "Interested in collaborating on projects or sharing knowledge? I'm always excited to connect with fellow students and developers.",
+    "primary": "Get in Touch",
+    "secondary": "View My Work"
+  }
+}

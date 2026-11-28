@@ -1,48 +1,16 @@
 import Image from 'next/image';
-import { getAssetPath } from '../../utils/paths';
+import { asset } from '../../utils/content';
+import data from '../../data/achievements.json';
 
 const Achievements = () => {
-  const achievements = [
-    {
-      id: 1,
-      title: "Xcelarate 2025 Winner – National Level Hackathon",
-      description: "First place at Xcelarate 2025, a national-level hackathon, with Ascend APEX — a student-centric platform bridging academics and career readiness, built on Oracle APEX.",
-      date: "2025",
-      category: "Competition",
-      image: getAssetPath("images/hackathon-win.JPG"),
-      details: [
-        "Built Ascend APEX with AI-driven market analysis and personalized Readiness Reports",
-        "Implemented Skill Passports validated by faculty for credibility",
-        "Integrated Ascend WellBeing Check to monitor student emotional trends",
-        "Presented to a panel of industry judges from Oracle"
-      ],
-      technologies: ["Oracle APEX", "AI", "SQL", "JavaScript"],
-      award: "1st Place – Xcelarate 2025"
-    },
-    {
-      id: 2,
-      title: "ACM Chapter Member – MHSSCE",
-      description: "Active member of the ACM (Association for Computing Machinery) Chapter at M.H. Saboo Siddik College of Engineering, contributing to tech events and community initiatives.",
-      date: "2023 – Present",
-      category: "Community",
-      image: null,
-      details: [
-        "Participated in ACM-organized workshops and coding events",
-        "Collaborated with peers on technical projects and knowledge sharing"
-      ],
-      technologies: [],
-      award: null
-    }
-  ];
+  const achievements = data.items;
 
   return (
     <section id="achievements" className="achievements section-padding">
       <div className="container">
         <div className="section-header">
-          <h2 className="section-title">Things I&apos;m proud of</h2>
-          <p className="section-subtitle">
-            Wins and milestones so far.
-          </p>
+          <h2 className="section-title">{data.title}</h2>
+          <p className="section-subtitle">{data.subtitle}</p>
         </div>
 
         <div className="achievements-grid">
@@ -51,7 +19,7 @@ const Achievements = () => {
               {achievement.image && (
                 <div className="achievement-image">
                   <Image
-                    src={achievement.image}
+                    src={asset(achievement.image)}
                     alt={achievement.title}
                     width={400}
                     height={300}

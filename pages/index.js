@@ -9,13 +9,16 @@ import Projects from '../components/Projects/Projects';
 import Skills from '../components/Skills/Skills';
 import Contact from '../components/Contact/Contact';
 import Footer from '../components/Footer/Footer';
+import site from '../data/site.json';
+import education from '../data/education.json';
 
 export default function Home() {
   const basePath = process.env.NODE_ENV === 'production' ? '/Portfolio' : '';
-  const siteUrl = 'https://fawazmulla.github.io/Portfolio';
-  const title = 'Mohammed Fawaz Mulla - Full Stack Developer & IT Student';
-  const description = 'Full Stack Developer and IT Student specializing in React, Node.js, and modern web technologies. View my projects, skills, and experience in software development.';
-  const keywords = 'Mohammed Fawaz Mulla, Full Stack Developer, React Developer, Node.js, JavaScript, Web Development, IT Student, Portfolio, Software Engineer';
+  const { siteUrl, seo } = site;
+  const { title, description, keywords } = seo;
+  const shareImage = `${siteUrl}/${seo.shareImage}`;
+  const fullName = site.name;
+  const school = education.items[0].company;
 
   return (
     <>
@@ -25,7 +28,7 @@ export default function Home() {
         <meta name="title" content={title} />
         <meta name="description" content={description} />
         <meta name="keywords" content={keywords} />
-        <meta name="author" content="Mohammed Fawaz Mulla" />
+        <meta name="author" content={fullName} />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="robots" content="index, follow" />
         <meta name="language" content="English" />
@@ -36,9 +39,9 @@ export default function Home() {
         <meta property="og:url" content={siteUrl} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
-        <meta property="og:image" content={`${siteUrl}/images/profile-photo1.jpg`} />
-        <meta property="og:image:alt" content="Mohammed Fawaz Mulla - Full Stack Developer" />
-        <meta property="og:site_name" content="Mohammed Fawaz Mulla Portfolio" />
+        <meta property="og:image" content={shareImage} />
+        <meta property="og:image:alt" content={seo.shareImageAlt} />
+        <meta property="og:site_name" content={seo.siteName} />
         <meta property="og:locale" content="en_US" />
 
         {/* Twitter */}
@@ -46,8 +49,8 @@ export default function Home() {
         <meta property="twitter:url" content={siteUrl} />
         <meta property="twitter:title" content={title} />
         <meta property="twitter:description" content={description} />
-        <meta property="twitter:image" content={`${siteUrl}/images/profile-photo1.jpg`} />
-        <meta property="twitter:image:alt" content="Mohammed Fawaz Mulla - Full Stack Developer" />
+        <meta property="twitter:image" content={shareImage} />
+        <meta property="twitter:image:alt" content={seo.shareImageAlt} />
 
         {/* Favicon */}
         <link rel="icon" href={`${basePath}/favicon.ico`} />
@@ -68,34 +71,23 @@ export default function Home() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",
-              "name": "Mohammed Fawaz Mulla",
-              "jobTitle": "Full Stack Developer",
-              "description": "Full Stack Developer and IT Student specializing in React, Node.js, and modern web technologies",
+              "name": fullName,
+              "jobTitle": seo.jobTitle,
+              "description": description,
               "url": siteUrl,
-              "image": `${siteUrl}/images/profile-photo1.jpg`,
-              "sameAs": [
-                "https://github.com/fawazmulla",
-                "https://linkedin.com/in/mohammed-fawaz-mulla"
-              ],
-              "knowsAbout": [
-                "JavaScript",
-                "React",
-                "Node.js",
-                "Python",
-                "Full Stack Development",
-                "Web Development",
-                "Software Engineering"
-              ],
+              "image": shareImage,
+              "sameAs": seo.sameAs,
+              "knowsAbout": seo.knowsAbout,
               "alumniOf": {
                 "@type": "CollegeOrUniversity",
-                "name": "M.H Saboo Siddik College of Engineering"
+                "name": school
               },
               "hasOccupation": {
                 "@type": "Occupation",
-                "name": "Full Stack Developer",
+                "name": seo.jobTitle,
                 "occupationLocation": {
                   "@type": "City",
-                  "name": "Mumbai, Maharashtra, India"
+                  "name": seo.location
                 }
               }
             })
@@ -109,12 +101,12 @@ export default function Home() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              "name": "Mohammed Fawaz Mulla Portfolio",
+              "name": seo.siteName,
               "description": description,
               "url": siteUrl,
               "author": {
                 "@type": "Person",
-                "name": "Mohammed Fawaz Mulla"
+                "name": fullName
               },
               "inLanguage": "en-US"
             })
