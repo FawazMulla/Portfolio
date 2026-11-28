@@ -3,13 +3,22 @@ import { useTheme } from '../../contexts/ThemeContext';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [active, setActive] = useState('#home');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { theme, toggleTheme, mounted } = useTheme();
 
   useEffect(() => {
+    const ids = ['home', 'about', 'achievements', 'experience', 'skills', 'projects', 'contact'];
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
+      let cur = 'home';
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) cur = id;
+      });
+      setActive('#' + cur);
     };
+    handleScroll();
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -19,6 +28,7 @@ const Navbar = () => {
     { href: '#home', label: 'Home' },
     { href: '#about', label: 'About' },
     { href: '#achievements', label: 'Achievements' },
+    { href: '#education', label: 'Education' },
     { href: '#experience', label: 'Experience' },
     { href: '#skills', label: 'Skills' },
     { href: '#projects', label: 'Projects' },
@@ -49,15 +59,16 @@ const Navbar = () => {
             <span className="brand-text">Mohammed Fawaz Mulla</span>
           </div>
 
-          <div className={`navbar-menu ${isMobileMenuOpen ? 'active' : ''}`}>
+          <div id="site-menu" data-mobile-menu data-open={isMobileMenuOpen ? 'true' : 'false'} className={`navbar-menu ${isMobileMenuOpen ? 'active' : ''}`}>
             {navItems.map((item) => (
-              <button
+              <a
                 key={item.href}
-                onClick={() => scrollToSection(item.href)}
-                className="navbar-link"
+                href={item.href}
+                onClick={(e) => { e.preventDefault(); scrollToSection(item.href); }}
+                className={`navbar-link ${active === item.href ? 'active' : ''}`}
               >
                 {item.label}
-              </button>
+              </a>
             ))}
           </div>
 
@@ -122,8 +133,10 @@ const Navbar = () => {
               Get in Touch
             </a>
           </div>
-
           <button
+            aria-label="Menu"
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="site-menu"
             className={`mobile-menu-toggle ${isMobileMenuOpen ? 'active' : ''}`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >

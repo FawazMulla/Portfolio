@@ -1,19 +1,19 @@
 const Experience = () => {
   const experiences = [
     {
-      title: "Information Technology Student",
-      company: "M.H Saboo Siddik College of Engineering",
-      period: "Aug 2023 - 2027",
+      title: "SDE Intern",
+      company: "Bitkraft Technology",
+      period: "Feb 2026 - Present",
       location: "Mumbai, Maharashtra",
-      type: "Student",
-      description: "Pursuing Bachelor of Engineering in Information Technology at Mumbai University with a strong focus on full-stack development, cloud, and AI integration.",
+      type: "Internship",
+      description: "Worked across game development, fintech, and automation domains, building production-grade systems using modern tech stacks.",
       achievements: [
-        "Maintaining a CGPA of 8.19/10 across coursework in software engineering, databases, and systems",
-        "Strong foundation in Data Structures, Algorithms, and Database Design through hands-on learning",
-        "Designed, built, and deployed multiple full-stack web applications using modern technologies",
-        "Active member of the ACM Chapter of MHSSCE"
+        "Built game systems and functionalities in Unity & C#",
+        "Built a fintech application using Next.js, Python, and PostgreSQL with AI-based process automation",
+        "Created a lead automation solution using Power Automate & Python"
       ],
-      technologies: ["Coding", "Database", "System Design", "DSA", "Version Control", "Cloud", "Networking"]
+      technologies: ["Unity", "C#", "Next.js", "Python", "PostgreSQL", "Power Automate", "AI"],
+      current: true
     },
     {
       title: "Web Development Intern",
@@ -28,43 +28,33 @@ const Experience = () => {
         "Implemented API integrations for dynamic and scalable web applications"
       ],
       technologies: ["HTML", "CSS", "JavaScript", "PHP", "Git", "Bootstrap", "React"]
-    },
-    {
-      title: "SDE Intern",
-      company: "Bitkraft Technology",
-      period: "Feb 2026 - Present",
-      location: "Mumbai, Maharashtra",
-      type: "Internship",
-      description: "Worked across game development, fintech, and automation domains, building production-grade systems using modern tech stacks.",
-      achievements: [
-        "Built game systems and functionalities in Unity & C#",
-        "Built a fintech application using Next.js, Python, and PostgreSQL with AI-based process automation",
-        "Created a lead automation solution using Power Automate & Python"
-      ],
-      technologies: ["Unity", "C#", "Next.js", "Python", "PostgreSQL", "Power Automate", "AI"]
     }
+
   ];
 
   return (
     <section id="experience" className="experience section-padding">
       <div className="container">
         <div className="section-header">
-          <h2 className="section-title">Academic & Work Experience</h2>
+          <h2 className="section-title">Where I&apos;ve worked</h2>
           <p className="section-subtitle">
-            My journey through education and practical experience in technology
+            Internships, most recent first.
           </p>
         </div>
 
         <div className="experience-timeline">
           {experiences.map((exp, index) => (
-            <div key={index} className="timeline-item">
+            <div key={index} className={`timeline-item ${exp.current ? 'is-current' : 'is-past'}`}>
               <div className="timeline-marker">
                 <div className="marker-dot"></div>
                 <div className="marker-line"></div>
               </div>
 
               <div className="timeline-content">
-                <div className="experience-card">
+                <div className={`experience-card ${exp.current ? 'is-current' : ''}`}>
+                  {exp.current && (
+                    <div className="current-badge"><span className="live-dot" />Currently working here</div>
+                  )}
                   <div className="card-header">
                     <div className="job-info">
                       <h3 className="job-title">{exp.title}</h3>

@@ -39,15 +39,15 @@ const Achievements = () => {
     <section id="achievements" className="achievements section-padding">
       <div className="container">
         <div className="section-header">
-          <h2 className="section-title">Achievements </h2>
+          <h2 className="section-title">Things I&apos;m proud of</h2>
           <p className="section-subtitle">
-            Milestones and accomplishments that showcase my dedication to excellence in technology and academics
+            Wins and milestones so far.
           </p>
         </div>
 
         <div className="achievements-grid">
           {achievements.map((achievement) => (
-            <div key={achievement.id} className={`achievement-card ${achievement.image ? 'featured' : ''}`}>
+            <div key={achievement.id} className={`achievement-card ${achievement.image ? 'featured' : 'no-image'}`}>
               {achievement.image && (
                 <div className="achievement-image">
                   <Image
@@ -95,7 +95,7 @@ const Achievements = () => {
                   </ul>
                 </div>
 
-                {achievement.technologies && (
+                {achievement.technologies && achievement.technologies.length > 0 && (
                   <div className="achievement-technologies">
                     <h4>Technologies Used:</h4>
                     <div className="tech-tags">

@@ -1,9 +1,44 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useMemo, useRef } from 'react';
 import Image from 'next/image';
 import { getAssetPath } from '../../utils/paths';
 
 const Hero = () => {
   const [displayText, setDisplayText] = useState('');
+  const heroRef = useRef(null);
+  const [counts, setCounts] = useState({ cgpa: 0, projects: 0, certs: 0 });
+
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return undefined;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf;
+    const onMove = (e) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        el.style.setProperty('--px', ((x - 0.5) * 2).toFixed(3));
+        el.style.setProperty('--py', ((y - 0.5) * 2).toFixed(3));
+      });
+    };
+    if (!reduce) el.addEventListener('mousemove', onMove);
+
+    const targets = { cgpa: 8.19, projects: 25, certs: 9 };
+    const start = performance.now() + 700;
+    const dur = reduce ? 1 : 1600;
+    let f;
+    const tick = (now) => {
+      const t = Math.min(Math.max((now - start) / dur, 0), 1);
+      const k = 1 - Math.pow(1 - t, 3);
+      setCounts({ cgpa: targets.cgpa * k, projects: Math.round(targets.projects * k), certs: Math.round(targets.certs * k) });
+      if (t < 1) f = requestAnimationFrame(tick);
+    };
+    f = requestAnimationFrame(tick);
+    return () => { el.removeEventListener('mousemove', onMove); cancelAnimationFrame(raf); cancelAnimationFrame(f); };
+  }, []);
 
   const roles = useMemo(() => [
     'IT Student',
@@ -74,11 +109,23 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="hero">
+    <section id="home" className="hero" ref={heroRef}>
+      <div className="hero-bg" aria-hidden="true">
+        <span className="orb orb-red" />
+        <span className="orb orb-blue" />
+        <span className="hero-grid" />
+        <span className="hero-spot" />
+      </div>
       <div className="container">
         <div className="hero-content">
+                    <p className="hero-hello"><span className="hello-dot" />Available for internships &amp; projects</p>
           <h1 className="hero-title">
-            Hi, I'm <span className="text-gradient">Mohammed Fawaz Mulla</span>
+            <span className="hero-line"><span style={{ '--i': 0 }}>Hey,</span> <span style={{ '--i': 1 }}>I&apos;m</span></span>
+            <span className="hero-name">
+              <span className="word" style={{ '--i': 2 }}>Mohammed</span>{' '}
+              <span className="word" style={{ '--i': 3 }}>Fawaz</span>{' '}
+              <span className="word" style={{ '--i': 4 }}>Mulla.</span>
+            </span>
           </h1>
 
           <div className="hero-subtitle">
@@ -94,15 +141,15 @@ const Hero = () => {
 
           <div className="hero-stats">
             <div className="stat-card">
-              <div className="stat-value">8.19</div>
+              <div className="stat-value">{counts.cgpa.toFixed(2)}</div>
               <div className="stat-label">CGPA</div>
             </div>
             <div className="stat-card">
-              <div className="stat-value">25+</div>
+              <div className="stat-value">{counts.projects}+</div>
               <div className="stat-label">Projects Built</div>
             </div>
             <div className="stat-card">
-              <div className="stat-value">9+</div>
+              <div className="stat-value">{counts.certs}+</div>
               <div className="stat-label">Certifications</div>
             </div>
           </div>
@@ -148,6 +195,16 @@ const Hero = () => {
         </div>
 
         <div className="hero-visual">
+          <div className="orbit orbit-1" aria-hidden="true">
+            {['Python', 'React', 'AWS', 'Node.js'].map((t, i) => (
+              <span key={t} className="orbit-chip" style={{ '--a': `${i * 90}deg` }}><b>{t}</b></span>
+            ))}
+          </div>
+          <div className="orbit orbit-2" aria-hidden="true">
+            {['SQL', 'Django', 'AI'].map((t, i) => (
+              <span key={t} className="orbit-chip alt" style={{ '--a': `${i * 120 + 40}deg` }}><b>{t}</b></span>
+            ))}
+          </div>
           <div className="profile-section">
             <div className="profile-photo">
               <Image
@@ -157,7 +214,7 @@ const Hero = () => {
                 height={300}
                 className="profile-image"
                 priority
-                style={{ border: '5px solid red' }}
+                
               />
               <div className="profile-placeholder" style={{ display: 'none' }}>
                 <div className="placeholder-icon">
@@ -171,50 +228,18 @@ const Hero = () => {
             </div>
           </div>
 
-          <div className="visual-card">
-            <div className="code-snippet">
-              <div className="code-header">
-                <div className="code-dots">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
-                <span className="code-title">portfolio.js</span>
-              </div>
-              <div className="code-content">
-                <div className="code-line">
-                  <span className="code-keyword">const</span>
-                  <span className="code-variable"> SolutionsArchitect</span>
-                  <span className="code-operator"> = </span>
-                  <span className="code-bracket">{'{'}</span>
-                </div>
-                <div className="code-line code-indent">
-                  <span className="code-property">name:</span>
-                  <span className="code-string">'Mohammed Fawaz Mulla'</span>,
-                </div>
-                <div className="code-line code-indent">
-                  <span className="code-property">year:</span>
-                  <span className="code-number">3</span>,
-                </div>
-                <div className="code-line code-indent">
-                  <span className="code-property">passion:</span>
-                  <span className="code-string">'Technology'</span>,
-                </div>
-                <div className="code-line code-indent">
-                  <span className="code-property">skills:</span>
-                  <span className="code-bracket">[</span>
-                  <span className="code-string">'Full Stack'</span>,
-                  <span className="code-string">'Low Code'</span>,
-                  <span className="code-string">'Cloud'</span>,
-                  <span className="code-string">'System Design'</span>
-                  <span className="code-bracket">]</span>
-                </div>
-                <div className="code-line">
-                  <span className="code-bracket">{'}'}</span>
-                </div>
-              </div>
+        </div>
+      </div>
+      <a href="#about" className="scroll-cue" aria-label="Scroll to about"><span /></a>
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[0, 1].map((n) => (
+            <div className="marquee-group" key={n}>
+              {['Python', 'JavaScript', 'React', 'Node.js', 'Django', 'Flask', 'PostgreSQL', 'Oracle APEX', 'AWS', 'Oracle Cloud', 'AI / ML'].map((t) => (
+                <span key={t}>{t}<i /></span>
+              ))}
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

@@ -121,9 +121,9 @@ const Contact = () => {
     <section id="contact" className="contact section-padding">
       <div className="container">
         <div className="section-header">
-          <h2 className="section-title">Let's Connect</h2>
+          <h2 className="section-title">Say hello.</h2>
           <p className="section-subtitle">
-            Interested in collaborating on projects or discussing technology? I'd love to hear from you!
+            Got a project or an idea? I'd love to hear from you.
           </p>
         </div>
 

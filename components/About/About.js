@@ -28,9 +28,9 @@ const About = () => {
         <div className="about-content">
           <div className="about-text">
             <div className="section-header">
-              <h2 className="section-title">About Me</h2>
+              <h2 className="section-title">Hey, I&apos;m Fawaz.</h2>
               <p className="section-subtitle">
-                A passionate IT student dedicated to learning and building innovative solutions
+                IT student, builder, always learning.
               </p>
             </div>
 

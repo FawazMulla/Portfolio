@@ -32,6 +32,7 @@ const Projects = () => {
       period: "Jun – Sep 2025",
       links: { github: null, live: null },
       featured: true,
+      winner: true,
       highlight: "National Winner"
     },
     {
@@ -105,9 +106,9 @@ const Projects = () => {
     <section id="projects" className="projects section-padding">
       <div className="container">
         <div className="section-header">
-          <h2 className="section-title">My Projects</h2>
+          <h2 className="section-title">Things I&apos;ve built</h2>
           <p className="section-subtitle">
-            Real-world projects spanning AI/ML, full-stack web, and developer tooling
+            AI/ML, full-stack web and developer tools.
           </p>
         </div>
 
@@ -127,12 +128,18 @@ const Projects = () => {
           {filteredProjects.map((project, index) => (
             <div
               key={index}
-              className={`project-card ${project.featured ? 'featured' : ''}`}
+              className={`project-card ${project.featured ? 'featured' : ''} ${project.winner ? 'winner' : ''}`}
               onClick={() => openModal(project)}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => e.key === 'Enter' && openModal(project)}
             >
+              {project.winner && (
+                <div className="winner-ribbon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12v3h3v3c0 2.2-1.8 4-4 4h-.3A6 6 0 0 1 13 15.9V18h3v2H8v-2h3v-2.1A6 6 0 0 1 7.3 12H7c-2.2 0-4-1.8-4-4V5h3V2zm-1 5v1c0 1.1.9 2 2 2V7H5zm14 0h-2v3c1.1 0 2-.9 2-2V7z"/></svg>
+                  1st Place · Xcelarate 2025
+                </div>
+              )}
               <div className="project-card-top">
                 <span className="project-category-tag">{categoryLabel(project.category)}</span>
                 <div className="project-card-top-right">
@@ -181,7 +188,7 @@ const Projects = () => {
       {/* Modal */}
       {modal && (
         <div className="project-modal-overlay" onClick={closeModal}>
-          <div className="project-modal" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true">
+          <div className={`project-modal ${modal.winner ? 'winner' : ''}`} onClick={e => e.stopPropagation()} role="dialog" aria-modal="true">
             <button className="modal-close" onClick={closeModal} aria-label="Close (Esc)">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
@@ -189,6 +196,7 @@ const Projects = () => {
             </button>
 
             <div className="modal-header">
+              {modal.winner && <div className="winner-ribbon modal-ribbon">1st Place · Xcelarate 2025 · National Level</div>}
               <div className="modal-header-top">
                 <span className="project-category-tag">{categoryLabel(modal.category)}</span>
                 <span className="project-highlight-tag">{modal.highlight}</span>
@@ -204,7 +212,30 @@ const Projects = () => {
             </div>
 
             <div className="modal-body">
-              <p className="modal-description">{modal.longDescription}</p>
+              <div className="modal-facts">
+                <div><span>Category</span><strong>{categoryLabel(modal.category)}</strong></div>
+                <div><span>Timeline</span><strong>{modal.period}</strong></div>
+                <div><span>Built with</span><strong>{modal.technologies.length} technologies</strong></div>
+              </div>
+              {(() => {
+                const parts = modal.longDescription.split(/(?<=\.)\s+/).filter(Boolean);
+                const [lead, ...rest] = parts;
+                return (
+                  <>
+                    <p className="modal-lead">{lead}</p>
+                    {rest.length > 0 && (
+                      <div className="modal-points">
+                        <h4>What makes it stand out</h4>
+                        <ol>
+                          {rest.map((point, i) => (
+                            <li key={i}><span className="point-num">{i + 1}</span><span>{point}</span></li>
+                          ))}
+                        </ol>
+                      </div>
+                    )}
+                  </>
+                );
+              })()}
 
               <div className="modal-tech">
                 <h4>Tech Stack</h4>

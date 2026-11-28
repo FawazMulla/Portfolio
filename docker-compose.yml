@@ -1,0 +1,21 @@
+services:
+  web:
+    build: .
+    restart: "no"
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      HOME: /app/.home
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      - .:/app
+    command: ["sh", "-c", "npm install && ./node_modules/.bin/next dev --hostname 0.0.0.0 -p 3000"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 10s
+      retries: 18
+      start_period: 30s

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { getAssetPath } from '../../utils/paths';
 
 const Skills = () => {
   const [activeTab, setActiveTab] = useState('technical');
@@ -33,7 +34,7 @@ const Skills = () => {
       skills: [
         { name: "PostgreSQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
         { name: "Oracle DB 23ai", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg" },
-        { name: "DynamoDB", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" },
+        { name: "DynamoDB", logo: getAssetPath('images/logos/aws.svg') },
         { name: "MySQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
         { name: "Oracle APEX", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg" },
         { name: "Git", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" }
@@ -47,7 +48,7 @@ const Skills = () => {
       issuer: "AWS Academy",
       year: "2025",
       level: "Certification",
-      logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+      logo: getAssetPath('images/logos/aws.svg'),
       logoFallback: "AWS",
       logoColor: "#FF9900",
       link: "https://drive.google.com/file/d/12gWsIXygwQovKj6_IR_pfWWC1zXD94Nk/view?usp=drive_link"
@@ -57,7 +58,7 @@ const Skills = () => {
       issuer: "AWS Academy",
       year: "2025",
       level: "Certification",
-      logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+      logo: getAssetPath('images/logos/aws.svg'),
       logoFallback: "AWS",
       logoColor: "#FF9900",
       link :"https://drive.google.com/file/d/1AswqUgv74Rx42H00j6Y03ctOXkDpO0iM/view?usp=drive_link"
@@ -67,7 +68,7 @@ const Skills = () => {
       issuer: "AWS Academy",
       year: "2025",
       level: "Certification",
-      logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+      logo: getAssetPath('images/logos/aws.svg'),
       logoFallback: "AWS",
       logoColor: "#FF9900",
       link :"https://drive.google.com/file/d/169CasGVMelkMb0AUb0YcdRi3J9UOQ8wl/view?usp=drive_link"
@@ -157,9 +158,9 @@ const Skills = () => {
     <section id="skills" className="skills section-padding">
       <div className="container">
         <div className="section-header">
-          <h2 className="section-title">Technical Expertise</h2>
+          <h2 className="section-title">What I work with</h2>
           <p className="section-subtitle">
-            Comprehensive skill set developed through coursework, projects, and continuous learning
+            Languages, tools and certifications picked up through coursework, projects and practice.
           </p>
         </div>
 

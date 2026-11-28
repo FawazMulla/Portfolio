@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar/Navbar';
 import Hero from '../components/Hero/Hero';
 import About from '../components/About/About';
 import Achievements from '../components/Achievements/Achievements';
+import Education from '../components/Education/Education';
 import Experience from '../components/Experience/Experience';
 import Projects from '../components/Projects/Projects';
 import Skills from '../components/Skills/Skills';
@@ -126,6 +127,7 @@ export default function Home() {
         <Hero />
         <About />
         <Achievements />
+        <Education />
         <Experience />
         <Skills />
         <Projects />
