@@ -14,12 +14,6 @@
   --border-light: var(--line); --border-medium: #a9b8e8;
   --display: 'Bricolage Grotesque', 'Inter', sans-serif;
 }
-[data-theme="dark"] {
-  --paper: #0a1230; --paper-2: #0f1a45; --ink: #f1f4ff; --ink-2: #c4cdee; --line: #25326b;
-  --red: #ff4756; --blue: #3b5bff; --blue-deep: #1b2fb8;
-  --bg-primary: var(--paper); --bg-secondary: var(--paper-2); --bg-tertiary: #16225a;
-  --text-muted: #9aa6d6; --border-light: var(--line);
-}
 body { background: var(--paper); }
 .container { max-width: 1180px; padding: 0 2rem; }
 .section-padding { padding: 6.5rem 0; }
@@ -345,7 +339,6 @@ body { background: var(--paper); }
 .navbar-link { color: #d5ddff !important; font-size: .92rem; }
 .navbar-link:hover, .navbar-link.active { color: #fff !important; }
 .navbar-actions { display: flex; align-items: center; gap: .75rem; }
-.navbar .theme-toggle { color: #fff !important; background: rgba(255,255,255,.12) !important; border-radius: 10px; }
 .navbar .btn-primary { background: var(--red); color: #fff; padding: .55rem 1.1rem; }
 .mobile-menu-toggle span { background: #fff !important; }
 .mobile-menu-toggle { margin-left: .25rem; }

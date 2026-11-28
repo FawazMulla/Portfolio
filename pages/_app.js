@@ -1,7 +1,5 @@
 import { useEffect } from 'react';
-import { ThemeProvider } from '../contexts/ThemeContext';
 import '../styles/globals.css';
-import '../styles/themes.css';
 import '../components/Navbar/Navbar.css';
 import '../components/Hero/Hero.css';
 import '../components/About/About.css';
@@ -36,9 +34,7 @@ export default function App({ Component, pageProps }) {
   }, []);
 
   return (
-    <ThemeProvider>
-      <Component {...pageProps} />
-    </ThemeProvider>
+    <Component {...pageProps} />
   );
 }
 

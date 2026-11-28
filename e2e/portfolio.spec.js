@@ -41,32 +41,6 @@ test.describe('Portfolio Application E2E Tests', () => {
     }
   })
 
-  test('should toggle theme correctly', async ({ page }) => {
-    // Find theme toggle button
-    const themeToggle = page.locator('.theme-toggle, [data-testid="theme-toggle"], button:has-text("🌙"), button:has-text("☀️")')
-    
-    if (await themeToggle.count() > 0) {
-      // Get initial theme state
-      const initialBodyClass = await page.locator('body').getAttribute('class')
-      
-      // Click theme toggle
-      await themeToggle.first().click()
-      await page.waitForTimeout(500)
-      
-      // Check if theme changed
-      const newBodyClass = await page.locator('body').getAttribute('class')
-      expect(newBodyClass).not.toBe(initialBodyClass)
-      
-      // Toggle back
-      await themeToggle.first().click()
-      await page.waitForTimeout(500)
-      
-      // Should return to original state
-      const finalBodyClass = await page.locator('body').getAttribute('class')
-      expect(finalBodyClass).toBe(initialBodyClass)
-    }
-  })
-
   test('should have working contact form', async ({ page }) => {
     // Navigate to contact section
     await page.click('a[href="#contact"]')

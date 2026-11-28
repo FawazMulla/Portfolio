@@ -16,10 +16,6 @@
   box-shadow: var(--shadow-md);
 }
 
-[data-theme="dark"] .navbar.scrolled {
-  background: rgba(15, 23, 42, 0.95);
-}
-
 .navbar-content {
   display: flex;
   align-items: center;
@@ -79,26 +75,6 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-}
-
-.theme-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-light);
-  border-radius: 0.5rem;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.theme-toggle:hover {
-  background: var(--bg-tertiary);
-  color: var(--text-primary);
-  border-color: var(--border-medium);
 }
 
 .mobile-menu-toggle {
