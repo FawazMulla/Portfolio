@@ -27,11 +27,6 @@ export const ThemeProvider = ({ children }) => {
       
       if (savedTheme && (savedTheme === 'light' || savedTheme === 'dark')) {
         setTheme(savedTheme);
-      } else {
-        // Check system preference
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          setTheme('dark');
-        }
       }
     } catch (error) {
       console.warn('Error accessing localStorage:', error);

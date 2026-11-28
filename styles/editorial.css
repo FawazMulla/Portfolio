@@ -608,3 +608,29 @@ body { background: var(--paper); }
   .orbit-1 .orbit-chip { --r: 150px; }
   .hero-visual .profile-section::before { inset: -20px; }
 }
+
+/* Nav: theme button sits right next to the hamburger */
+@media (max-width: 1199px) {
+  .navbar-actions { margin-left: auto; }
+  .navbar-content { gap: .5rem; }
+}
+
+/* Tablet (760–1179): text on the left, photo on the right — no giant photo above the text */
+@media (min-width: 760px) and (max-width: 1179px) {
+  .hero .container { grid-template-columns: minmax(0, 1fr) 400px; text-align: left; justify-items: stretch; align-items: center; padding: 6.5rem 1.5rem 3rem; gap: 1.5rem; }
+  .hero-content { align-items: flex-start; }
+  .hero-hello, .hero-description, .hero-title { margin-left: 0; margin-right: 0; }
+  .hero-stats, .hero-actions, .hero-social { justify-content: flex-start; }
+  .hero-title .hero-name { text-wrap: pretty; }
+  .hero-visual { order: 0; min-height: 420px; }
+  .hero-visual .profile-photo { width: 170px; height: 213px !important; }
+  .orbit-1 { width: 330px; height: 330px; margin: -165px 0 0 -165px; }
+  .orbit-1 .orbit-chip { --r: 165px; }
+  .hero-visual .profile-section::before { inset: -22px; }
+}
+@media (max-width: 759px) {
+  .hero-visual { min-height: 400px; }
+}
+@media (max-width: 560px) {
+  .hero-visual { min-height: 340px; }
+}
