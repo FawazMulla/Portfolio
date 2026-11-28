@@ -351,7 +351,7 @@ body { background: var(--paper); }
 .mobile-menu-toggle { margin-left: .25rem; }
 .container { max-width: 1160px; }
 
-@media (max-width: 1020px) {
+@media (max-width: 1199px) {
   .navbar-menu { position: fixed; top: 64px; left: 0; right: 0; flex-direction: column; align-items: flex-start; background: rgba(10, 22, 84, .98); padding: 1.25rem 1.5rem 1.75rem; gap: .35rem; transform: translateY(-120%); opacity: 0; pointer-events: none; transition: transform .3s ease, opacity .3s ease; border-bottom: 3px solid var(--red); }
   .navbar-menu.active { transform: none; opacity: 1; pointer-events: all; }
   .navbar-link { font-size: 1.15rem; font-family: var(--display); font-weight: 700; padding: .55rem 0; width: 100%; text-align: left; }
@@ -361,7 +361,7 @@ body { background: var(--paper); }
   .mobile-menu-toggle { display: flex !important; }
   .navbar-content { gap: .5rem; }
 }
-@media (min-width: 1021px) { .mobile-menu-toggle { display: none !important; } }
+@media (min-width: 1200px) { .mobile-menu-toggle { display: none !important; } }
 
 /* ---- Hero ---- */
 .hero { --mx: 70%; --my: 40%; --px: 0; --py: 0; background: #07104a; color: #fff; min-height: 100vh; padding: 0; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
@@ -585,3 +585,26 @@ body { background: var(--paper); }
 .point-num { flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; font-size: .8rem; display: grid; place-items: center; }
 .project-modal.winner .point-num { background: #f5b301; color: #1a1300; }
 .project-modal .modal-header { padding-bottom: 4.5rem !important; }
+
+/* Nav: tighter spacing before the menu collapses, nothing wraps */
+.navbar-menu { flex-wrap: nowrap; }
+.navbar-link { white-space: nowrap; }
+@media (min-width: 1200px) and (max-width: 1320px) { .navbar-menu { gap: 1.1rem; } .navbar-link { font-size: .86rem; } }
+@media (max-width: 380px) { .navbar-brand { font-size: 1rem !important; } .navbar-actions { gap: .4rem; } }
+
+/* Photo + orbiting chips: chips always clear of the photo on tablet/phone */
+@media (max-width: 1179px) {
+  .hero-visual { min-height: 560px; }
+  .hero-visual .profile-photo { width: 220px; height: 275px !important; }
+  .orbit-1 { width: 450px; height: 450px; margin: -225px 0 0 -225px; }
+  .orbit-1 .orbit-chip { --r: 225px; }
+  .orbit-2 { display: none; }
+  .hero-visual .profile-section::before { inset: -30px; }
+}
+@media (max-width: 560px) {
+  .hero-visual { min-height: 400px; }
+  .hero-visual .profile-photo { width: 150px; height: 188px !important; }
+  .orbit-1 { width: 300px; height: 300px; margin: -150px 0 0 -150px; }
+  .orbit-1 .orbit-chip { --r: 150px; }
+  .hero-visual .profile-section::before { inset: -20px; }
+}
