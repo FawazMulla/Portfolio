@@ -114,7 +114,6 @@ const Hero = () => {
       </div>
       <div className="container">
         <div className="hero-content">
-                    <p className="hero-hello"><span className="hello-dot" />{data.badge}</p>
           <h1 className="hero-title">
             <span className="hero-line">
               {data.greeting.map((w, i) => (<span key={w}><span style={{ '--i': i }}>{w}</span>{' '}</span>))}
@@ -161,6 +160,8 @@ const Hero = () => {
               {data.buttons.contact}
             </button>
           </div>
+
+                    <p className="hero-hello"><span className="hello-dot" />{data.badge}</p>
 
           <div className="hero-social">
             {site.social.map((link) => (
